@@ -1,91 +1,83 @@
-'use client'
-
-import { Code, Gamepad2, Zap, Database, GitBranch, Cpu } from 'lucide-react'
-
-interface SkillCategory {
-  title: string
-  icon: React.ReactNode
-  skills: string[]
-}
-
-const skillCategories: SkillCategory[] = [
-  {
-    title: 'Game Engines',
-    icon: <Gamepad2 className="w-5 h-5" />,
-    skills: ['Unreal Engine 5', 'C++ / Blueprint', 'Unity'],
-  },
-  {
-    title: 'Languages',
-    icon: <Code className="w-5 h-5" />,
-    skills: ['C++', 'Python', 'C#', 'HTML/CSS'],
-  },
-  {
-    title: 'AI Integration',
-    icon: <Zap className="w-5 h-5" />,
-    skills: ['Prompt Engineering', 'Claude 3.5/4.5', 'Local LLM Deployment'],
-  },
-  {
-    title: 'Backend & Databases',
-    icon: <Database className="w-5 h-5" />,
-    skills: ['MongoDB', 'Firebase', 'PlayFab'],
-  },
-  {
-    title: 'Version Control',
-    icon: <GitBranch className="w-5 h-5" />,
-    skills: ['Perforce Client', 'Git/GitHub'],
-  },
-  {
-    title: 'Target Platforms',
-    icon: <Cpu className="w-5 h-5" />,
-    skills: ['PC', 'VR (Meta Quest/PCVR)', 'Mobile'],
-  },
-]
+import { marqueeSkills, skillCategories } from '@/lib/portfolio-data'
 
 export function SkillsMatrix() {
+  const repeatedSkills = [...marqueeSkills, ...marqueeSkills]
+
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8 relative">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl sm:text-5xl font-bold mb-4 tracking-tight">
-          <span className="text-white">Tech </span>
-          <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-            Matrix
-          </span>
+    <div className="py-20 sm:py-28 border-t border-sky-200/10">
+      {/* Header */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+        <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest mb-4">
+          <span className="text-[#7dd8f8]">[ 05 ]</span>
+          <span className="h-px w-10 bg-sky-200/20" />
+          <span className="text-slate-400">Loadout</span>
+        </div>
+        <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-100">
+          Skills I bring to the team.
         </h2>
-        <p className="text-slate-400 mb-16 text-lg">Core technical capabilities and specializations</p>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, idx) => (
-            <div
-              key={idx}
-              className="group p-6 rounded-xl border border-cyan-400/10 bg-slate-900/40 hover:bg-slate-900/60 hover:border-cyan-400/30 transition-all duration-300 cursor-pointer"
+      {/* Seamless Marquee Strip */}
+      <div className="border-y border-sky-200/10 bg-card/40 py-4 overflow-hidden mb-14">
+        <div className="animate-marquee items-center">
+          {repeatedSkills.map((skill, idx) => (
+            <span
+              key={`${skill}-${idx}`}
+              className="inline-flex items-center whitespace-nowrap"
             >
-              {/* Icon */}
-              <div className="flex items-center gap-3 mb-4">
-                <div className="text-cyan-400 group-hover:text-purple-400 transition-colors">
-                  {category.icon}
-                </div>
-                <h3 className="text-lg font-semibold text-white">{category.title}</h3>
-              </div>
-
-              {/* Skills */}
-              <div className="space-y-2">
-                {category.skills.map((skill, skillIdx) => (
-                  <div
-                    key={skillIdx}
-                    className="text-sm text-slate-400 group-hover:text-slate-200 transition-colors pl-8 relative"
-                  >
-                    <span className="absolute left-0 text-cyan-400/50 group-hover:text-purple-400">•</span>
-                    {skill}
-                  </div>
-                ))}
-              </div>
-
-              {/* Glow Effect */}
-              <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-cyan-400/0 via-transparent to-purple-400/0 opacity-0 group-hover:opacity-10 transition-opacity" />
-            </div>
+              <span className="text-base sm:text-lg font-medium text-slate-300 px-6">
+                {skill}
+              </span>
+              <span
+                aria-hidden="true"
+                className={
+                  idx % 2 === 0 ? 'text-[#7dd8f8] text-sm' : 'text-[#fb923c] text-sm'
+                }
+              >
+                ✦
+              </span>
+            </span>
           ))}
         </div>
       </div>
-    </section>
+
+      {/* Hairline-divided 3x2 Loadout Grid */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-sky-200/10">
+          {skillCategories.map((category) => {
+            const isWarm = category.accent === 'amber'
+            return (
+              <div
+                key={category.index}
+                className="border-r border-b border-sky-200/10 bg-card/25 hover:bg-card/65 p-7 sm:p-8 flex flex-col justify-between transition-colors"
+              >
+                <div>
+                  <div
+                    className={`font-mono text-xs font-medium mb-6 ${
+                      isWarm ? 'text-[#fdba74]' : 'text-[#7dd8f8]'
+                    }`}
+                  >
+                    {category.index}
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-100 mb-3">
+                    {category.title}
+                  </h3>
+                  <p className="text-sm text-slate-400 leading-relaxed mb-8">
+                    {category.summary}
+                  </p>
+                </div>
+
+                {/* Slash-formatted uppercase mono tags */}
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                  {category.skills.map((skill) => (
+                    <span key={skill}>/{skill}</span>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </div>
   )
 }

@@ -1,43 +1,50 @@
 import { GlowBackground } from '@/components/GlowBackground'
 import { Navigation } from '@/components/Navigation'
 import { HeroSection } from '@/components/HeroSection'
-import { SkillsMatrix } from '@/components/SkillsMatrix'
 import { ProjectsSection } from '@/components/ProjectsSection'
-import { ExperienceSection } from '@/components/ExperienceSection'
 import { ServicesSection } from '@/components/ServicesSection'
+import { AboutSection } from '@/components/AboutSection'
+import { ExperienceSection } from '@/components/ExperienceSection'
+import { SkillsMatrix } from '@/components/SkillsMatrix'
+import { ContactSection } from '@/components/ContactSection'
 import { Footer } from '@/components/Footer'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background relative overflow-hidden">
-      {/* Ambient Background Glow */}
+    <main className="min-h-screen bg-background relative overflow-x-clip">
+      {/* Subtle clear-ice mouse glow */}
       <GlowBackground />
 
-      {/* Decorative Elements */}
+      {/* Restrained atmospheric glow orbs */}
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl" />
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[44rem] h-[22rem] bg-sky-400/[0.06] rounded-full blur-[120px]" />
+        <div className="absolute bottom-10 right-[5%] w-[30rem] h-[20rem] bg-orange-400/[0.04] rounded-full blur-[120px]" />
       </div>
 
-      {/* Fixed Navigation Sidebar */}
+      {/* Floating Pill Navbar */}
       <Navigation />
 
-      {/* Content with left padding for sidebar */}
-      <div className="relative z-10 ml-20">
+      <div className="relative z-10">
         <section id="hero">
           <HeroSection />
         </section>
-        <section id="skills">
-          <SkillsMatrix />
-        </section>
-        <section id="projects">
+        <section id="work" className="scroll-mt-20">
           <ProjectsSection />
         </section>
-        <section id="experience">
+        <section id="services" className="scroll-mt-20">
+          <ServicesSection />
+        </section>
+        <section id="about" className="scroll-mt-20">
+          <AboutSection />
+        </section>
+        <section id="experience" className="scroll-mt-20">
           <ExperienceSection />
         </section>
-        <section id="services">
-          <ServicesSection />
+        <section id="skills" className="scroll-mt-20">
+          <SkillsMatrix />
+        </section>
+        <section id="contact" className="scroll-mt-20">
+          <ContactSection />
         </section>
         <Footer />
       </div>

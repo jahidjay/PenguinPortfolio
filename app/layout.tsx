@@ -1,10 +1,24 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
-  title: 'Jahid Ahsan | PenguinStream - Unreal Engine Developer & AI Integrator',
-  description: 'Premium portfolio of Jahid Ahsan (PenguinStream), a senior-level Unreal Engine Game Developer and AI Integrator with 4+ years of professional experience.',
+  title: 'Jahid Ahsan (PenguinStream) | Gameplay Programmer & AI Engineer',
+  description:
+    'Portfolio of Jahid Ahsan (PenguinStream) — Gameplay Programmer & AI Engineer building real-time C++ systems, Unreal Engine 4/5 networking, and local AI/LLM developer tools.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -19,9 +33,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0b0f19' },
-  ],
+  themeColor: [{ media: '(prefers-color-scheme: dark)', color: '#070b10' }],
   userScalable: true,
 }
 
@@ -31,8 +43,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-background text-foreground antialiased">
+    <html
+      lang="en"
+      className={`dark ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="bg-background text-foreground font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

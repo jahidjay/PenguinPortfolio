@@ -1,89 +1,98 @@
 'use client'
 
-import { Mail, Phone, Code, Maximize2, Play } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
+import { impactStats, profile } from '@/lib/portfolio-data'
 
 export function HeroSection() {
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 relative">
-      <div className="max-w-4xl w-full text-center">
-        {/* Main Title */}
-        <div className="mb-8">
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 tracking-tight">
-            <span className="text-white">Jahid Ahsan</span>
-            <br />
-            <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
-              (PenguinStream)
-            </span>
-          </h1>
+    <div className="relative pt-32 sm:pt-40 overflow-hidden">
+      {/* Upper subtle glacial-ice & warm-orange counter-glow */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[48rem] h-[24rem] bg-sky-400/10 rounded-full blur-[110px]" />
+        <div className="absolute top-12 right-[8%] w-[26rem] h-[20rem] bg-orange-400/[0.065] rounded-full blur-[110px]" />
+      </div>
+
+      {/* Perspective horizon wireframe floor */}
+      <div className="pointer-events-none hero-perspective-grid absolute inset-x-0 bottom-0 h-[55%] opacity-80" />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top eyebrow row */}
+        <div className="flex flex-wrap items-center gap-3 mb-7">
+          <span className="inline-flex items-center px-2.5 py-1 rounded border border-sky-300/30 bg-sky-400/10 font-mono text-[11px] font-medium uppercase tracking-widest text-[#7dd8f8]">
+            {profile.role}
+          </span>
+          <span className="h-1 w-1 rounded-full bg-[#fb923c]" />
+          <span className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
+            {profile.handle} · Neo Dimension
+          </span>
         </div>
 
-        {/* Role & Hook */}
-        <div className="mb-8 space-y-4">
-          <p className="text-xl sm:text-2xl text-cyan-400 font-semibold">
-            Unreal Engine Game Developer (Generalist) & AI Integrator
+        {/* Display Headline */}
+        <h1 className="text-4xl sm:text-6xl lg:text-[5.25rem] font-extrabold tracking-tight leading-[1.03] mb-10 sm:mb-14">
+          <span className="block text-slate-100">Real-time C++ systems</span>
+          <span className="block text-[#7dd8f8] ice-glow-text">
+            &amp; local AI engineering.
+          </span>
+        </h1>
+
+        {/* Split Bio + Dual Pill CTAs */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 sm:pb-20">
+          <p className="max-w-xl text-base sm:text-lg text-slate-400 leading-relaxed">
+            {profile.summary}
           </p>
-          <p className="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            4+ years of professional experience driving performance and architectural efficiency across PC, VR, and Mobile platforms through C++, Blueprints, and Generative AI workflows.
-          </p>
-        </div>
 
-        {/* Background Context */}
-        <div className="mb-12 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-          <p>
-            Civil Engineering background in spatial design and structural optimization, now architecting high-performance 3D runtime code pipelines for next-generation interactive experiences.
-          </p>
-        </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => scrollTo('work')}
+              className="inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#67d4f5] hover:bg-[#8be0fa] text-[#05131c] text-sm font-semibold transition-colors ice-pill-glow cursor-pointer"
+            >
+              <span>View projects</span>
+              <span className="w-8 h-8 rounded-full bg-[#05131c] text-[#7dd8f8] flex items-center justify-center">
+                <ArrowUpRight size={15} />
+              </span>
+            </button>
 
-        {/* Social & Contact Links */}
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mb-16">
-          <a
-            href="mailto:jahidyasin2010@gmail.com"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-cyan-400/20 text-cyan-400 hover:bg-cyan-400/10 transition-all duration-300"
-          >
-            <Mail size={18} />
-            <span className="text-sm">Email</span>
-          </a>
-          { /* <a
-            href="tel:+8801535856876"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-cyan-400/20 text-cyan-400 hover:bg-cyan-400/10 transition-all duration-300"
-          >
-            <Phone size={18} />
-            <span className="text-sm">+880 153 5856876</span>
-          </a>*/}
-          <a
-            href="https://github.com/jahidjay"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-purple-400/20 text-purple-400 hover:bg-purple-400/10 transition-all duration-300"
-          >
-            <Code size={18} />
-            <span className="text-sm">GitHub</span>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/penguinstream/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-purple-400/20 text-purple-400 hover:bg-purple-400/10 transition-all duration-300"
-          >
-            <Maximize2 size={18} />
-            <span className="text-sm">LinkedIn</span>
-          </a>
-          <a
-            href="https://www.youtube.com/channel/UCuCZ43hPPIRAxShDywqYFCg"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-purple-400/20 text-purple-400 hover:bg-purple-400/10 transition-all duration-300"
-          >
-            <Play size={18} />
-            <span className="text-sm">YouTube</span>
-          </a>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="flex justify-center mt-16">
-          <div className="text-cyan-400/50 animate-bounce text-sm">Scroll to explore</div>
+            <button
+              type="button"
+              onClick={() => scrollTo('contact')}
+              className="inline-flex items-center gap-3 pl-3 pr-5 py-2.5 rounded-full border border-sky-200/20 bg-card/70 hover:border-orange-300/40 hover:bg-orange-400/[0.06] text-slate-100 text-sm font-medium transition-colors cursor-pointer"
+            >
+              <span className="w-8 h-8 rounded-full border border-orange-300/35 bg-orange-400/10 text-[#fdba74] flex items-center justify-center">
+                <Mail size={14} />
+              </span>
+              <span>Get in touch</span>
+            </button>
+          </div>
         </div>
       </div>
-    </section>
+
+      {/* Bottom 4-column numbered metric bar */}
+      <div className="relative z-10 border-y border-sky-200/10 bg-[#070b10]/75 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-sky-200/10">
+          {impactStats.map((stat) => (
+            <div key={stat.index} className="px-4 sm:px-6 py-6">
+              <div className="flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400 mb-2">
+                <span
+                  className={
+                    stat.accent === 'amber' ? 'text-[#fdba74]' : 'text-[#7dd8f8]'
+                  }
+                >
+                  {stat.index}
+                </span>
+                <span>{stat.label}</span>
+              </div>
+              <div className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-slate-100">
+                {stat.value}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
   )
 }

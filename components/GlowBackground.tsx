@@ -9,7 +9,7 @@ export function GlowBackground() {
     <div
       className="fixed inset-0 pointer-events-none"
       style={{
-        background: `radial-gradient(circle 300px at ${x}px ${y}px, rgba(0, 240, 255, 0.08) 0%, transparent 80%)`,
+        background: `radial-gradient(circle 360px at ${x}px ${y}px, rgba(125, 216, 248, 0.055) 0%, transparent 78%)`,
       }}
     />
   )
